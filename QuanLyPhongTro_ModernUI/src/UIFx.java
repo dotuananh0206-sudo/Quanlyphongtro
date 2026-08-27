@@ -202,4 +202,78 @@ final class UIFx {
         p.add(l, BorderLayout.CENTER);
         return p;
     }
+
+    static Icon icon(String name) { return icon(name, Color.WHITE); }
+
+    static Icon icon(String name, Color color) {
+        return new VectorIcon(name, color);
+    }
+
+    private static final class VectorIcon implements Icon {
+        private final String name;
+        private final Color color;
+
+        VectorIcon(String name, Color color) { this.name = name; this.color = color; }
+        public int getIconWidth() { return 18; }
+        public int getIconHeight() { return 18; }
+
+        public void paintIcon(Component component, Graphics graphics, int x, int y) {
+            Graphics2D g = (Graphics2D) graphics.create();
+            g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            g.setColor(color);
+            g.setStroke(new BasicStroke(1.7f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            int right = x + 16;
+            int bottom = y + 16;
+            if (name.equals("dashboard")) {
+                g.fillRoundRect(x + 2, y + 2, 5, 5, 2, 2); g.fillRoundRect(x + 11, y + 2, 5, 5, 2, 2);
+                g.fillRoundRect(x + 2, y + 11, 5, 5, 2, 2); g.fillRoundRect(x + 11, y + 11, 5, 5, 2, 2);
+            } else if (name.equals("building") || name.equals("room") || name.equals("properties")) {
+                g.drawRect(x + 3, y + 5, 12, 11); g.drawLine(x + 2, y + 5, x + 9, y + 2); g.drawLine(x + 9, y + 2, x + 16, y + 5);
+                g.drawLine(x + 7, y + 16, x + 7, y + 11); g.drawLine(x + 11, y + 16, x + 11, y + 11);
+            } else if (name.equals("users") || name.equals("tenant")) {
+                g.drawOval(x + 6, y + 2, 6, 6); g.drawArc(x + 3, y + 9, 12, 9, 0, 180); g.drawArc(x, y + 7, 7, 7, 0, 180);
+            } else if (name.equals("document") || name.equals("contract") || name.equals("invoice")) {
+                g.drawRoundRect(x + 4, y + 2, 10, 14, 2, 2); g.drawLine(x + 7, y + 6, x + 12, y + 6); g.drawLine(x + 7, y + 9, x + 12, y + 9); g.drawLine(x + 7, y + 12, x + 11, y + 12);
+            } else if (name.equals("box") || name.equals("asset")) {
+                g.drawRect(x + 3, y + 5, 12, 9); g.drawLine(x + 3, y + 5, x + 9, y + 2); g.drawLine(x + 9, y + 2, x + 15, y + 5); g.drawLine(x + 9, y + 2, x + 9, y + 10); g.drawLine(x + 3, y + 5, x + 9, y + 10); g.drawLine(x + 15, y + 5, x + 9, y + 10);
+            } else if (name.equals("task") || name.equals("check")) {
+                g.drawRoundRect(x + 4, y + 2, 10, 14, 2, 2); g.drawLine(x + 6, y + 9, x + 8, y + 11); g.drawLine(x + 8, y + 11, x + 12, y + 7);
+            } else if (name.equals("chat") || name.equals("communication")) {
+                g.drawRoundRect(x + 2, y + 3, 14, 10, 5, 5); g.drawLine(x + 6, y + 13, x + 5, y + 16); g.drawLine(x + 5, y + 16, x + 9, y + 13); g.fillOval(x + 5, y + 7, 2, 2); g.fillOval(x + 8, y + 7, 2, 2); g.fillOval(x + 11, y + 7, 2, 2);
+            } else if (name.equals("report") || name.equals("chart")) {
+                g.drawLine(x + 3, bottom, x + 3, y + 11); g.drawLine(x + 8, bottom, x + 8, y + 7); g.drawLine(x + 13, bottom, x + 13, y + 4);
+            } else if (name.equals("search")) {
+                g.drawOval(x + 2, y + 2, 10, 10); g.drawLine(x + 10, y + 10, right, bottom);
+            } else if (name.equals("bell")) {
+                g.drawArc(x + 4, y + 3, 10, 11, 0, 180); g.drawLine(x + 4, y + 9, x + 3, y + 14); g.drawLine(x + 3, y + 14, x + 15, y + 14); g.drawLine(x + 15, y + 14, x + 14, y + 9); g.drawArc(x + 7, y + 13, 4, 4, 180, 180);
+            } else if (name.equals("plus")) {
+                g.drawLine(x + 9, y + 3, x + 9, y + 15); g.drawLine(x + 3, y + 9, x + 15, y + 9);
+            } else if (name.equals("edit")) {
+                g.drawLine(x + 4, y + 14, x + 5, y + 10); g.drawLine(x + 5, y + 10, x + 13, y + 2); g.drawLine(x + 13, y + 2, x + 16, y + 5); g.drawLine(x + 16, y + 5, x + 8, y + 13); g.drawLine(x + 4, y + 14, x + 8, y + 13);
+            } else if (name.equals("delete") || name.equals("close")) {
+                g.drawLine(x + 4, y + 4, x + 14, y + 14); g.drawLine(x + 14, y + 4, x + 4, y + 14);
+            } else if (name.equals("refresh")) {
+                g.drawArc(x + 3, y + 3, 12, 12, 35, 260); g.drawLine(x + 14, y + 3, x + 15, y + 7); g.drawLine(x + 14, y + 3, x + 10, y + 4);
+            } else if (name.equals("eye")) {
+                g.drawOval(x + 2, y + 5, 14, 8); g.drawOval(x + 7, y + 7, 4, 4);
+            } else if (name.equals("print")) {
+                g.drawRoundRect(x + 4, y + 2, 10, 5, 1, 1); g.drawRoundRect(x + 2, y + 7, 14, 6, 2, 2); g.drawRect(x + 5, y + 11, 8, 5);
+            } else if (name.equals("mail")) {
+                g.drawRoundRect(x + 2, y + 4, 14, 10, 2, 2); g.drawLine(x + 3, y + 5, x + 9, y + 10); g.drawLine(x + 15, y + 5, x + 9, y + 10);
+            } else if (name.equals("settings")) {
+                g.drawOval(x + 5, y + 5, 8, 8); g.drawLine(x + 9, y + 1, x + 9, y + 4); g.drawLine(x + 9, y + 14, x + 9, y + 17); g.drawLine(x + 1, y + 9, x + 4, y + 9); g.drawLine(x + 14, y + 9, x + 17, y + 9);
+            } else if (name.equals("menu")) {
+                g.drawLine(x + 3, y + 5, x + 15, y + 5); g.drawLine(x + 3, y + 9, x + 15, y + 9); g.drawLine(x + 3, y + 13, x + 15, y + 13);
+            } else if (name.equals("sun")) {
+                g.drawOval(x + 5, y + 5, 8, 8); g.drawLine(x + 9, y + 1, x + 9, y + 3); g.drawLine(x + 9, y + 15, x + 9, y + 17); g.drawLine(x + 1, y + 9, x + 3, y + 9); g.drawLine(x + 15, y + 9, x + 17, y + 9);
+            } else if (name.equals("logout")) {
+                g.drawLine(x + 2, y + 9, x + 13, y + 9); g.drawLine(x + 9, y + 5, x + 13, y + 9); g.drawLine(x + 9, y + 13, x + 13, y + 9); g.drawLine(x + 4, y + 3, x + 4, y + 6); g.drawLine(x + 4, y + 12, x + 4, y + 15);
+            } else if (name.equals("chevron")) {
+                g.drawLine(x + 6, y + 5, x + 10, y + 9); g.drawLine(x + 10, y + 9, x + 6, y + 13);
+            } else if (name.equals("calendar")) {
+                g.drawRoundRect(x + 3, y + 4, 12, 11, 2, 2); g.drawLine(x + 3, y + 7, x + 15, y + 7); g.drawLine(x + 6, y + 2, x + 6, y + 6); g.drawLine(x + 12, y + 2, x + 12, y + 6);
+            }
+            g.dispose();
+        }
+    }
 }

@@ -50,9 +50,9 @@ public class ContractPanel extends JPanel {
 
         // Hang 1: cac thao tac chinh, phan nhom ro rang bang dau phan cach doc.
         JPanel actions=new JPanel(new FlowLayout(FlowLayout.LEFT,8,6)); actions.setOpaque(false);
-        JButton add=new JButton("▣ Lập hợp đồng mới"), renew=new JButton("↻ Gia hạn hợp đồng"), end=new JButton("■ Kết thúc hợp đồng");
-        JButton view=new JButton("👁 Xem hợp đồng"), print=new JButton("🖶 In hợp đồng");
-        JButton del=new JButton("✕ Xóa"), clear=new JButton("↻ Làm mới");
+        JButton add=new JButton("Lập hợp đồng mới",UIFx.icon("plus",Color.WHITE)), renew=new JButton("Gia hạn hợp đồng",UIFx.icon("refresh",Color.WHITE)), end=new JButton("Kết thúc hợp đồng",UIFx.icon("close",Color.WHITE));
+        JButton view=new JButton("Xem hợp đồng",UIFx.icon("eye",Color.WHITE)), print=new JButton("In hợp đồng",UIFx.icon("print",Color.WHITE));
+        JButton del=new JButton("Xóa",UIFx.icon("delete",Color.WHITE)), clear=new JButton("Làm mới",UIFx.icon("refresh",Color.WHITE));
         Theme.styleButton(add,Theme.PRIMARY,Color.WHITE); Theme.styleButton(renew,Theme.TEAL,Color.WHITE); Theme.styleButton(end,Theme.ORANGE,Color.WHITE);
         Theme.styleButton(view,Theme.NAVY,Color.WHITE); Theme.styleButton(print,Theme.NAVY,Color.WHITE);
         Theme.styleButton(del,Theme.RED,Color.WHITE); Theme.styleButton(clear,Theme.MUTED,Color.WHITE);
@@ -68,7 +68,7 @@ public class ContractPanel extends JPanel {
         filters.add(new JLabel("Khu trọ:")); propertyFilter=new JComboBox<>(); propertyFilter.setPreferredSize(new Dimension(170,34)); filters.add(propertyFilter);
         filters.add(new JLabel("Phòng:")); roomFilter=new JComboBox<>(); roomFilter.setPreferredSize(new Dimension(130,34)); filters.add(roomFilter);
         filters.add(new JLabel("Trạng thái:")); statusFilter=new JComboBox<>(new String[]{"Tất cả","Đang thuê","Đã kết thúc"}); statusFilter.setPreferredSize(new Dimension(130,34)); filters.add(statusFilter);
-        searchField=new JTextField(15); Theme.styleInput(searchField); UIFx.hoverInput(searchField); filters.add(new JLabel("🔎 Tìm:")); filters.add(searchField);
+        searchField=new JTextField(15); Theme.styleInput(searchField); UIFx.hoverInput(searchField); filters.add(new JLabel(UIFx.icon("search",Theme.MUTED))); filters.add(searchField);
         countLabel=new JLabel(); countLabel.setFont(new Font("Segoe UI",Font.BOLD,12)); countLabel.setForeground(Theme.MUTED);
         JPanel countWrap=new JPanel(new FlowLayout(FlowLayout.RIGHT,0,6)); countWrap.setOpaque(false); countWrap.add(countLabel);
         JPanel filterRowWrap=new JPanel(new BorderLayout()); filterRowWrap.setOpaque(false); filterRowWrap.add(filters,BorderLayout.CENTER); filterRowWrap.add(countWrap,BorderLayout.EAST);

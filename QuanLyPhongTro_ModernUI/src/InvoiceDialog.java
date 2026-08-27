@@ -52,7 +52,8 @@ public class InvoiceDialog extends JDialog {
         root.setBackground(Theme.BG);
         root.setBorder(BorderFactory.createEmptyBorder(16, 20, 12, 20));
 
-        JLabel title = new JLabel("▣  Lập hóa đơn mới");
+        JLabel title = new JLabel("Lập hóa đơn mới", UIFx.icon("invoice", Theme.NAVY), SwingConstants.LEFT);
+        title.setIconTextGap(8);
         title.setFont(new Font("Segoe UI", Font.BOLD, 20));
         title.setForeground(Theme.NAVY);
         root.add(title, BorderLayout.NORTH);
@@ -142,7 +143,7 @@ public class InvoiceDialog extends JDialog {
 
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         buttons.setOpaque(false);
-        JButton save = new JButton("✔ Lưu");
+        JButton save = new JButton("Lưu", UIFx.icon("check", Theme.PRIMARY));
         JButton cancel = new JButton("Hủy");
         Theme.styleButton(save, Theme.TEAL, Color.WHITE);
         Theme.styleButton(cancel, Theme.MUTED, Color.WHITE);

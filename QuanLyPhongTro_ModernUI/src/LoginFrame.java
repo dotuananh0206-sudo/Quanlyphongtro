@@ -46,9 +46,8 @@ public class LoginFrame extends JFrame {
         b.fill = GridBagConstraints.HORIZONTAL;
         b.weightx = 1;
 
-        JLabel icon = new JLabel("⌂");
-        icon.setFont(new Font("Segoe UI Symbol", Font.PLAIN, 58));
-        icon.setForeground(new Color(128, 203, 196));
+        JLabel icon = new JLabel(UIFx.icon("building", new Color(128, 203, 196)));
+        icon.setPreferredSize(new Dimension(58, 58));
         b.gridy = 0;
         brand.add(icon, b);
 

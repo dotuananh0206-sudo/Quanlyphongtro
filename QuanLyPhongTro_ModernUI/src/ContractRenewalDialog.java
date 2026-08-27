@@ -37,7 +37,8 @@ public class ContractRenewalDialog extends JDialog {
         root.setBackground(Theme.BG);
         root.setBorder(BorderFactory.createEmptyBorder(18,24,12,24));
 
-        JLabel title = new JLabel("↻  Gia hạn hợp đồng");
+        JLabel title = new JLabel("Gia hạn hợp đồng", UIFx.icon("refresh", Theme.NAVY), SwingConstants.LEFT);
+        title.setIconTextGap(8);
         title.setFont(new Font("Segoe UI", Font.BOLD, 20));
         title.setForeground(Theme.NAVY);
         root.add(title, BorderLayout.NORTH);
@@ -92,7 +93,7 @@ public class ContractRenewalDialog extends JDialog {
         root.add(scroll, BorderLayout.CENTER);
 
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT,8,0)); buttons.setOpaque(false);
-        JButton save = new JButton("✔ Gia hạn"); JButton cancel = new JButton("Hủy");
+        JButton save = new JButton("Gia hạn", UIFx.icon("check", Theme.PRIMARY)); JButton cancel = new JButton("Hủy");
         Theme.styleButton(save, Theme.TEAL, Color.WHITE); Theme.styleButton(cancel, Theme.MUTED, Color.WHITE);
         UIFx.hoverButton(save, Theme.TEAL); UIFx.hoverButton(cancel, Theme.MUTED);
         buttons.add(save); buttons.add(cancel); root.add(buttons, BorderLayout.SOUTH);

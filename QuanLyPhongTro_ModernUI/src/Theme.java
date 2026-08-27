@@ -8,20 +8,20 @@ import java.awt.*;
 
 /** Global visual theme for the modern professional property-management UI. */
 public final class Theme {
-    public static final Color PRIMARY = new Color(38, 105, 190);
-    public static final Color PRIMARY_DARK = new Color(30, 83, 151);
-    public static final Color NAVY = new Color(20, 38, 52);
-    public static final Color SIDEBAR = new Color(24, 42, 56);
-    public static final Color TEAL = new Color(43, 101, 111);
+    public static final Color PRIMARY = new Color(37, 99, 235);
+    public static final Color PRIMARY_DARK = new Color(29, 78, 216);
+    public static final Color NAVY = new Color(15, 23, 42);
+    public static final Color SIDEBAR = new Color(15, 23, 42);
+    public static final Color TEAL = PRIMARY;
     public static final Color GREEN = new Color(55, 160, 103);
     public static final Color ORANGE = new Color(235, 143, 60);
     public static final Color PURPLE = new Color(117, 79, 175);
     public static final Color RED = new Color(205, 68, 72);
-    public static final Color BG = new Color(246, 248, 251);
+    public static final Color BG = new Color(248, 250, 252);
     public static final Color CARD = Color.WHITE;
-    public static final Color TEXT = new Color(38, 47, 57);
-    public static final Color MUTED = new Color(105, 116, 126);
-    public static final Color BORDER = new Color(225, 230, 235);
+    public static final Color TEXT = new Color(15, 23, 42);
+    public static final Color MUTED = new Color(100, 116, 139);
+    public static final Color BORDER = new Color(226, 232, 240);
 
     private Theme() {}
 
@@ -40,7 +40,7 @@ public final class Theme {
         UIManager.put("TableHeader.font", new Font("Segoe UI", Font.BOLD, 13));
         UIManager.put("Table.showGrid", false);
         UIManager.put("Table.gridColor", BORDER);
-        UIManager.put("Table.selectionBackground", new Color(224, 240, 253));
+        UIManager.put("Table.selectionBackground", new Color(219, 234, 254));
         UIManager.put("Table.selectionForeground", TEXT);
         UIManager.put("TabbedPane.font", new Font("Segoe UI", Font.BOLD, 13));
         UIManager.put("OptionPane.messageFont", base);
@@ -72,7 +72,7 @@ public final class Theme {
         table.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         table.setForeground(TEXT);
         table.setBackground(Color.WHITE);
-        table.setSelectionBackground(new Color(224, 240, 253));
+        table.setSelectionBackground(new Color(219, 234, 254));
         table.setSelectionForeground(TEXT);
         table.setRowHeight(34);
         table.setIntercellSpacing(new Dimension(0, 1));

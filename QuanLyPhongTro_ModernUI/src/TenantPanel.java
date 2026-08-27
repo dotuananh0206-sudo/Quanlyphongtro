@@ -69,10 +69,10 @@ public class TenantPanel extends JPanel {
         JPanel wrap=new JPanel(); wrap.setOpaque(false); wrap.setLayout(new BoxLayout(wrap,BoxLayout.Y_AXIS));
 
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT,8,6)); actions.setOpaque(false);
-        JButton add = new JButton("＋ Thêm khách thuê");
-        JButton edit = new JButton("✎ Sửa");
-        JButton del = new JButton("✕ Xóa");
-        JButton clear = new JButton("↻ Làm mới");
+        JButton add = new JButton("Thêm khách thuê", UIFx.icon("plus", Color.WHITE));
+        JButton edit = new JButton("Sửa", UIFx.icon("edit", Color.WHITE));
+        JButton del = new JButton("Xóa", UIFx.icon("delete", Color.WHITE));
+        JButton clear = new JButton("Làm mới", UIFx.icon("refresh", Color.WHITE));
         Theme.styleButton(add, Theme.TEAL, Color.WHITE);
         Theme.styleButton(edit, Theme.PRIMARY, Color.WHITE);
         Theme.styleButton(del, Theme.RED, Color.WHITE);
@@ -93,7 +93,7 @@ public class TenantPanel extends JPanel {
         filters.add(roomStatusFilter);
         searchField = new JTextField(16);
         Theme.styleInput(searchField); UIFx.hoverInput(searchField);
-        filters.add(new JLabel("🔎 Tìm kiếm:"));
+        filters.add(new JLabel(UIFx.icon("search", Theme.MUTED)));
         filters.add(searchField);
         countLabel=new JLabel(); countLabel.setFont(new Font("Segoe UI",Font.BOLD,12)); countLabel.setForeground(Theme.MUTED);
         JPanel countWrap=new JPanel(new FlowLayout(FlowLayout.RIGHT,0,6)); countWrap.setOpaque(false); countWrap.add(countLabel);

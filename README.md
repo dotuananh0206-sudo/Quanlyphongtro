@@ -47,3 +47,5 @@ cd C:\Users\admin\Downloads\tromanager-javafx
 ### Cách 3: Mở trong IDE (IntelliJ IDEA / VS Code / Eclipse)
 - Mở thư mục `tromanager-javafx` trong IDE.
 - Mở file `src/main/java/com/tromanager/MainApp.java` và chọn **Run** (▶️).
+#test
+-mở file

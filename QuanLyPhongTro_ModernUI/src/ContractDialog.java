@@ -47,7 +47,8 @@ public class ContractDialog extends JDialog {
         root.setBackground(Theme.BG);
         root.setBorder(BorderFactory.createEmptyBorder(18, 24, 12, 24));
 
-        JLabel title = new JLabel("▣  Lập hợp đồng thuê mới");
+        JLabel title = new JLabel("Lập hợp đồng thuê mới", UIFx.icon("contract", Theme.NAVY), SwingConstants.LEFT);
+        title.setIconTextGap(8);
         title.setFont(new Font("Segoe UI", Font.BOLD, 20));
         title.setForeground(Theme.NAVY);
         root.add(title, BorderLayout.NORTH);
@@ -78,7 +79,7 @@ public class ContractDialog extends JDialog {
         JPanel tenantChooser = new JPanel(new BorderLayout(6,0));
         tenantChooser.setOpaque(false);
         tenantChooser.add(tenantCombo, BorderLayout.CENTER);
-        JButton addTenant = new JButton("＋ Thêm khách thuê");
+        JButton addTenant = new JButton("Thêm khách thuê", UIFx.icon("plus", Theme.PRIMARY));
         Theme.styleButton(addTenant, Theme.PRIMARY, Color.WHITE);
         UIFx.hoverButton(addTenant, Theme.PRIMARY);
         tenantChooser.add(addTenant, BorderLayout.EAST);
@@ -134,7 +135,7 @@ public class ContractDialog extends JDialog {
 
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         buttons.setOpaque(false);
-        JButton save = new JButton("✔ Lưu");
+        JButton save = new JButton("Lưu", UIFx.icon("check", Theme.PRIMARY));
         JButton cancel = new JButton("Hủy");
         Theme.styleButton(save, Theme.TEAL, Color.WHITE);
         Theme.styleButton(cancel, Theme.MUTED, Color.WHITE);

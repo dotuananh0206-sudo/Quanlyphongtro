@@ -28,9 +28,11 @@ public class CommunicationPanel extends JPanel {
         setBorder(new EmptyBorder(15, 15, 15, 15));
 
         JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 5));
-        JButton send = new JButton("✉ Ghi nhận gửi Email/SMS");
-        JButton detail = new JButton("⌕ Xem nội dung");
-        JButton delete = new JButton("✕ Xóa lịch sử");
+        JButton send = new JButton("Ghi nhận gửi Email/SMS", UIFx.icon("mail", Color.WHITE));
+        JButton detail = new JButton("Xem nội dung", UIFx.icon("eye", Color.WHITE));
+        JButton delete = new JButton("Xóa lịch sử", UIFx.icon("delete", Color.WHITE));
+        Theme.styleButton(send, Theme.PRIMARY, Color.WHITE); Theme.styleButton(detail, Theme.NAVY, Color.WHITE); Theme.styleButton(delete, Theme.RED, Color.WHITE);
+        UIFx.hoverButton(send, Theme.PRIMARY); UIFx.hoverButton(detail, Theme.NAVY); UIFx.hoverButton(delete, Theme.RED);
         send.addActionListener(e -> sendDialog());
         detail.addActionListener(e -> detail());
         delete.addActionListener(e -> deleteSelected());

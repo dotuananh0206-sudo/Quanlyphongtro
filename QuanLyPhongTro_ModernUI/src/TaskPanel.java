@@ -26,9 +26,11 @@ public class TaskPanel extends JPanel {
         setBorder(new EmptyBorder(15, 15, 15, 15));
 
         JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 8));
-        JButton add = new JButton("＋ Thêm công việc");
-        JButton done = new JButton("✓ Hoàn thành");
-        JButton delete = new JButton("✕ Xóa");
+        JButton add = new JButton("Thêm công việc", UIFx.icon("plus", Color.WHITE));
+        JButton done = new JButton("Hoàn thành", UIFx.icon("check", Color.WHITE));
+        JButton delete = new JButton("Xóa", UIFx.icon("delete", Color.WHITE));
+        Theme.styleButton(add, Theme.PRIMARY, Color.WHITE); Theme.styleButton(done, Theme.GREEN, Color.WHITE); Theme.styleButton(delete, Theme.RED, Color.WHITE);
+        UIFx.hoverButton(add, Theme.PRIMARY); UIFx.hoverButton(done, Theme.GREEN); UIFx.hoverButton(delete, Theme.RED);
         add.addActionListener(e -> addTask());
         done.addActionListener(e -> markDone());
         delete.addActionListener(e -> deleteSelected());
